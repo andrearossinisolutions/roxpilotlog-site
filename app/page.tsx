@@ -107,6 +107,7 @@ export default async function Home() {
             />
             <div className="actions">
               <Link className="btn primary" href="/podcast/ep-1">Leggi l'episodio 1</Link>
+              <Link className="btn primary" href="/podcast/ep-2">Leggi l'episodio 2</Link>
               <a className="btn" href={site.spotifyUrl} target="_blank" rel="noopener noreferrer">Ascolta su Spotify</a>
               {site.podcastPlaylistId && (
                 <a className="btn" href={`https://www.youtube.com/playlist?list=${site.podcastPlaylistId}`} target="_blank" rel="noopener noreferrer">Playlist su YouTube</a>
