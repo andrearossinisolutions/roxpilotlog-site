@@ -99,6 +99,13 @@ export default async function Home() {
           <p className="eyebrow">Nuovo podcast</p>
           <h2>Chiacchiere Sottovento</h2>
           <p className="muted">🛩️ <b>Parliamo di attualità aeronautica</b> direttamente dal campo volo mentre ci teniamo allenati con l'aereo, con l'obiettivo di cercare di capire insieme cosa possiamo portarci a casa da quello che succede nel mondo del volo, e che possa essere utile anche a noi piloti di piccoli aerei leggeri, o come nel mio caso addirittura ultraleggeri. 🛬</p>
+          {site.podcastPlaylistId && (
+            <>
+              <h3 className="ep-list-title">Gli episodi su YouTube</h3>
+              <VideoGrid videos={podcast} emptyMessage="Presto la prima puntata!" />
+            </>
+          )}
+          <h3 className="ep-list-title">Gli episodi su Spotify</h3>
           <div className="podcast">
             <iframe
               title="Chiacchiere Sottovento su Spotify"
@@ -106,15 +113,29 @@ export default async function Home() {
               height="352" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen"
             />
             <div className="actions">
-              <Link className="btn primary" href="/podcast/ep-1">Leggi l'episodio 1</Link>
-              <Link className="btn primary" href="/podcast/ep-2">Leggi l'episodio 2</Link>
-              <a className="btn" href={site.spotifyUrl} target="_blank" rel="noopener noreferrer">Ascolta su Spotify</a>
+              <a className="btn primary" href={site.spotifyUrl} target="_blank" rel="noopener noreferrer">Ascolta su Spotify</a>
               {site.podcastPlaylistId && (
                 <a className="btn" href={`https://www.youtube.com/playlist?list=${site.podcastPlaylistId}`} target="_blank" rel="noopener noreferrer">Playlist su YouTube</a>
               )}
             </div>
           </div>
-          {site.podcastPlaylistId && <VideoGrid videos={podcast} emptyMessage="Presto la prima puntata!" />}
+          <h3 className="ep-list-title">Tutti gli episodi, da leggere</h3>
+          <ul className="ep-list">
+            {site.episodes.map((e) => (
+              <li key={e.n}>
+                <Link href={e.href}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={e.cover} alt="" loading="lazy" />
+                  <div>
+                    <span className="eyebrow">Episodio {e.n}</span>
+                    <h4>{e.title}</h4>
+                    <p>{e.summary}</p>
+                    <span className="more">Leggi l'articolo →</span>
+                  </div>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </section>
 
         <section id="campo">

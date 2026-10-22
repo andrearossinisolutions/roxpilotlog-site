@@ -224,3 +224,12 @@ section[id], main#top { scroll-margin-top:16px; }
 .ep-link { color:var(--accent); text-decoration:underline; text-underline-offset:3px; }
 .ep-link:hover { opacity:.8; }
 .ep-credit { margin-top:8px; font-size:.85rem; color:var(--muted); text-align:right; }
+.ep-list-title { margin:32px 0 0; }
+.ep-list { list-style:none; padding:0; margin:16px 0 0; display:grid; gap:14px; }
+.ep-list a { display:flex; gap:18px; align-items:center; background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:12px; transition:.15s; }
+.ep-list a:hover { transform:translateY(-2px); border-color:var(--accent); }
+.ep-list img { flex:none; width:200px; aspect-ratio:16/9; object-fit:cover; border-radius:10px; }
+.ep-list h4 { margin:2px 0 6px; font-size:1.1rem; line-height:1.3; }
+.ep-list p { margin:0 0 6px; color:var(--muted); font-size:.95rem; }
+.ep-list .more { color:var(--accent); font-weight:600; font-size:.9rem; }
+@media (max-width:560px) { .ep-list a { flex-direction:column; align-items:stretch; } .ep-list img { width:100%; } }

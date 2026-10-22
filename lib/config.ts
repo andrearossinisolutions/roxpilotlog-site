@@ -14,6 +14,10 @@ export const site = {
     { name: "Logbook", url: "https://logbook.rossinisolutions.com/", description: "Gestione logbook smart per noleggiatori ed aerei in comproprietà" },
     { name: "GPX Overfly", url: "https://gpxoverfly.rossinisolutions.com/", description: "Sorvola i tuoi voli pianificati prima di decollare" },
   ],
+  episodes: [
+    { n: 2, href: "/podcast/ep-2", title: "Come costruirsi uno Stratux economico", summary: "Ricevitore ADS-B fai da te con circa 100 euro, da collegare a SafeSky e SkyDemon.", cover: "/podcast/ep2-cover.webp" },
+    { n: 1, href: "/podcast/ep-1", title: "Incidente aereo di Miami: una lezione per noi piccoli piloti?", summary: "Approccio non stabilizzato, plan continuation bias e il coraggio di riattaccare.", cover: "/podcast/ep1-cover.webp" },
+  ],
   flightsMapUrl: "https://logbook.rossinisolutions.com/public-map/i-kQlnl4YYlmB0BxcAEbqniQLC3DCxKZ",
   channelId: "UCO8OHa7V3ngRAfjzNR25P4g",
   pilotLogPlaylistId: "PLVwu8xWOTXDMzy8DIBlLEr-wYTGGN4EFC",
