@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/lib/config";
+import { seo } from "@/lib/seo";
 import { getPlaylistVideos } from "@/lib/youtube";
 import SiteBrand from "@/components/SiteBrand";
 import SideProgress, { type ProgressSection } from "@/components/SideProgress";
@@ -9,9 +10,9 @@ import SideProgress, { type ProgressSection } from "@/components/SideProgress";
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "Chiacchiere Sottovento Ep. 1 – Miami | RoxPilotLog",
+  title: seo.ep1.title,
   alternates: { canonical: "/podcast/ep-1-incidente-aereo-di-miami-una-lezione-per-noi-piccoli-piloti" },
-  description: "Incidente aereo di MIAMI: Una lezione per NOI piccoli piloti? - Chiacchiere Sottovento Ep. 1",
+  description: seo.ep1.description,
 };
 
 const sections: ProgressSection[] = [
@@ -47,7 +48,7 @@ export default async function Episode1() {
       <main id="top" className="article">
         <section className="ep-hero">
           <p className="eyebrow">Chiacchiere Sottovento · Episodio 1</p>
-          <h1>Incidente aereo di MIAMI: Una lezione per NOI piccoli piloti?</h1>
+          <h1>{seo.ep1.title}</h1>
           <p className="lead">
             Ciao a tutti, mi chiamo Andrea, sono un pilota VDS, e volo un Savannah basato ad est di Milano. L'estate è ormai alle spalle, e quindi con il video di oggi voglio provare a fare quattro chiacchiere con voi riguardo un avvenimento che mi ha fatto pensare. Fatemi sapere poi se vi piace!
           </p>

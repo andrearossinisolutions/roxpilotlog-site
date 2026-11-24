@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { site } from "@/lib/config";
+import { seo } from "@/lib/seo";
 import { getPlaylistVideos } from "@/lib/youtube";
 import SiteBrand from "@/components/SiteBrand";
 import SideProgress, { type ProgressSection } from "@/components/SideProgress";
@@ -9,9 +10,9 @@ import Image from "next/image";
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "Chiacchiere Sottovento Ep. 2 – Stratux | RoxPilotLog",
+  title: seo.ep2.title,
   alternates: { canonical: "/podcast/ep-2-come-costruirsi-uno-stratux-economico" },
-  description: "Come costruirsi uno Stratux con meno di 100 euro, e integrarlo con SafeSky e SkyDemon - Chiacchiere Sottovento Ep. 2",
+  description: seo.ep2.description,
 };
 
 const sections: ProgressSection[] = [
@@ -57,7 +58,7 @@ export default async function Episode2() {
       <main id="top" className="article">
         <section className="ep-hero">
           <p className="eyebrow">Chiacchiere Sottovento · Episodio 2</p>
-          <h1>Come costruirsi uno Stratux con meno di 100 euro!</h1>
+          <h1>{seo.ep2.title}</h1>
           <p className="lead">
             Ciao a tutti, mi chiamo Andrea, sono un pilota VDS, e volo un Savannah basato ad est di Milano. Uno degli incidenti più temuti in aviazione è la <b>collisione in volo</b>, e tra i sistemi che ci possono aiutare ce n'è uno molto sottovalutato nel mondo dell'aeronautica non certificata: oggi vi mostro come costruirvelo in casa, <b>spendendo davvero pochissimo</b>!
           </p>

@@ -2,14 +2,15 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/lib/config";
+import { seo } from "@/lib/seo";
 import SiteBrand from "@/components/SiteBrand";
 import OfficialSheet, { SheetLink } from "@/components/OfficialSheet";
 import SideProgress, { type ProgressSection } from "@/components/SideProgress";
 
 export const metadata: Metadata = {
-  title: "Il mio campo volo – Dovera | RoxPilotLog",
+  title: seo.campoVolo.title,
   alternates: { canonical: "/campo-volo" },
-  description: "Radar del traffico in tempo reale, meteo del weekend e informazioni sulla pista di Dovera per venirmi a trovare.",
+  description: seo.campoVolo.description,
 };
 
 const sections: ProgressSection[] = [
@@ -37,8 +38,8 @@ export default function CampoVolo() {
       <main id="top" className="article wide">
         <section className="ep-hero">
           <p className="eyebrow">Il mio campo volo</p>
-          <h1>Vieni a trovarmi a Dovera</h1>
-          <p className="lead">Tutto quello che ti serve per organizzare una visita: informazioni sulla pista, meteo del weekend e traffico aereo in tempo reale.</p>
+          <h1>{seo.campoVolo.title}</h1>
+          <p className="lead">{seo.campoVolo.description}</p>
           <Image src="/dovera-map.webp" alt="Cartina aeronautica con la posizione del campo volo JFK Dovera Airfield" width={2000} height={1148} priority style={{ width: "100%", height: "auto", borderRadius: 12, marginTop: 24 }} />
         </section>
 
