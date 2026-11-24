@@ -10,7 +10,7 @@ export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: "Chiacchiere Sottovento Ep. 1 – Miami | RoxPilotLog",
-  alternates: { canonical: "/podcast/ep-1" },
+  alternates: { canonical: "/podcast/ep-1-incidente-aereo-di-miami-una-lezione-per-noi-piccoli-piloti" },
   description: "Incidente aereo di MIAMI: Una lezione per NOI piccoli piloti? - Chiacchiere Sottovento Ep. 1",
 };
 

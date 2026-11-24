@@ -5,7 +5,7 @@ import Link from "next/link";
 
 const items = [
   { href: "#ultime", label: "I Miei Video" },
-  { href: "#podcast", label: "Il Mio Podcast", sub: [{ href: "/podcast/ep-1", label: "Ep. 1 – Miami" }, { href: "/podcast/ep-2", label: "Ep. 2 – Stratux" }] },
+  { href: "#podcast", label: "Il Mio Podcast", sub: [{ href: "/podcast/ep-1-incidente-aereo-di-miami-una-lezione-per-noi-piccoli-piloti", label: "Ep. 1 – Miami" }, { href: "/podcast/ep-2-come-costruirsi-uno-stratux-economico", label: "Ep. 2 – Stratux" }] },
   { href: "#campo", label: "Il Mio Campo Volo", sub: [{ href: "/campo-volo", label: "Radar, meteo e info pista" }] },
   { href: "#contatti", label: "Contatti" },
 ];

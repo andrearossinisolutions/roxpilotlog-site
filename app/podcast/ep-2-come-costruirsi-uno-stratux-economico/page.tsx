@@ -10,7 +10,7 @@ export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: "Chiacchiere Sottovento Ep. 2 – Stratux | RoxPilotLog",
-  alternates: { canonical: "/podcast/ep-2" },
+  alternates: { canonical: "/podcast/ep-2-come-costruirsi-uno-stratux-economico" },
   description: "Come costruirsi uno Stratux con meno di 100 euro, e integrarlo con SafeSky e SkyDemon - Chiacchiere Sottovento Ep. 2",
 };
 
