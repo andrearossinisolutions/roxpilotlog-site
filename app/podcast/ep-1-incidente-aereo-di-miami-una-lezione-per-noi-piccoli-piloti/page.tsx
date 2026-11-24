@@ -4,8 +4,10 @@ import Link from "next/link";
 import { site } from "@/lib/config";
 import { seo, pageSocial, updated } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
+import EpisodeNav from "@/components/EpisodeNav";
 import { getPlaylistVideos } from "@/lib/youtube";
 import SiteBrand from "@/components/SiteBrand";
+import NavMenu from "@/components/NavMenu";
 import SideProgress, { type ProgressSection } from "@/components/SideProgress";
 
 export const revalidate = 3600;
@@ -52,11 +54,7 @@ export default async function Episode1() {
       <header className="nav">
         <div className="nav-inner">
           <SiteBrand />
-          <nav>
-            <Link href="/">← Torna al sito</Link>
-            <a href={playlistUrl} target="_blank" rel="noopener noreferrer">Guarda su YouTube</a>
-            <a href={site.spotifyUrl} target="_blank" rel="noopener noreferrer">Ascolta su Spotify</a>
-          </nav>
+          <NavMenu />
         </div>
       </header>
 
@@ -176,6 +174,7 @@ export default async function Episode1() {
             </div>
           </div>
           <p>Grazie a tutti per essere arrivati fin qui, e <b>un grande grazie per le recenti ormai 160 iscrizioni</b>. A presto!</p>
+          <EpisodeNav n={1} />
           <Image className="ep-logo" src="/logo.png" alt="Logo RoxPilotLog" width={900} height={900} sizes="(max-width: 440px) 90vw, 400px" />
           <div className="actions">
             <a className="btn primary" href={site.youtube} target="_blank" rel="noopener noreferrer">Iscriviti su YouTube</a>

@@ -2,6 +2,7 @@ import { site } from "@/lib/config";
 import { getChannelVideos, getPlaylistVideos } from "@/lib/youtube";
 import Image from "next/image";
 import JsonLd from "@/components/JsonLd";
+import EpisodeList from "@/components/EpisodeList";
 import { seo } from "@/lib/seo";
 import Link from "next/link";
 import VideoGrid from "@/components/VideoGrid";
@@ -136,22 +137,8 @@ export default async function Home() {
             </div>
           </div>
           <h3 className="ep-list-title">Tutti gli episodi, da leggere</h3>
-          <ul className="ep-list">
-            {site.episodes.map((e) => (
-              <li key={e.n}>
-                <Link href={e.href}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={e.cover} alt={`Copertina dell'episodio ${e.n}: ${e.title}`} loading="lazy" />
-                  <div>
-                    <span className="eyebrow">Episodio {e.n}</span>
-                    <h4>{e.title}</h4>
-                    <p>{e.summary}</p>
-                    <span className="more">Leggi l'articolo →</span>
-                  </div>
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <EpisodeList />
+          <Link className="more" href="/podcast">Vai alla pagina del podcast →</Link>
         </section>
 
         <section id="campo">

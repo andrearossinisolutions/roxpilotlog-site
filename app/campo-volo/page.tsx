@@ -5,6 +5,7 @@ import { site } from "@/lib/config";
 import { seo, pageSocial, updated } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
 import SiteBrand from "@/components/SiteBrand";
+import NavMenu from "@/components/NavMenu";
 import OfficialSheet, { SheetLink } from "@/components/OfficialSheet";
 import SideProgress, { type ProgressSection } from "@/components/SideProgress";
 
@@ -40,9 +41,7 @@ export default function CampoVolo() {
       <header className="nav">
         <div className="nav-inner">
           <SiteBrand />
-          <nav>
-            <Link href="/">← Torna al sito</Link>
-          </nav>
+          <NavMenu />
         </div>
       </header>
 

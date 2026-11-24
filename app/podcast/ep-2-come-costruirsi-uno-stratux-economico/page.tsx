@@ -3,8 +3,10 @@ import Link from "next/link";
 import { site } from "@/lib/config";
 import { seo, pageSocial, updated } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
+import EpisodeNav from "@/components/EpisodeNav";
 import { getPlaylistVideos } from "@/lib/youtube";
 import SiteBrand from "@/components/SiteBrand";
+import NavMenu from "@/components/NavMenu";
 import SideProgress, { type ProgressSection } from "@/components/SideProgress";
 import Image from "next/image";
 
@@ -62,11 +64,7 @@ export default async function Episode2() {
       <header className="nav">
         <div className="nav-inner">
           <SiteBrand />
-          <nav>
-            <Link href="/">← Torna al sito</Link>
-            <a href={playlistUrl} target="_blank" rel="noopener noreferrer">Guarda su YouTube</a>
-            <a href={site.spotifyUrl} target="_blank" rel="noopener noreferrer">Ascolta su Spotify</a>
-          </nav>
+          <NavMenu />
         </div>
       </header>
 
@@ -258,6 +256,7 @@ export default async function Episode2() {
           <p>
             Scrivetemi nei commenti: avete già sentito parlare, o addirittura costruito, uno Stratux? Usate SafeSky o altre soluzioni simili? Avete domande su passaggi che non ho chiarito abbastanza? Vi risponderò molto volentieri! Grazie per essere stati qui, e… alla prossima!
           </p>
+          <EpisodeNav n={2} />
           <Image className="ep-logo" src="/logo.png" alt="Logo RoxPilotLog" width={900} height={900} sizes="(max-width: 440px) 90vw, 400px" />
           <div className="actions">
             <a className="btn primary" href={site.youtube} target="_blank" rel="noopener noreferrer">Iscriviti su YouTube</a>

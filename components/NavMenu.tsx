@@ -2,16 +2,20 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 const items = [
   { href: "#ultime", label: "I Miei Video" },
-  { href: "#podcast", label: "Il Mio Podcast", sub: [{ href: "/podcast/ep-1-incidente-aereo-di-miami-una-lezione-per-noi-piccoli-piloti", label: "Ep. 1 – Miami" }, { href: "/podcast/ep-2-come-costruirsi-uno-stratux-economico", label: "Ep. 2 – Stratux" }] },
+  { href: "#podcast", label: "Il Mio Podcast", sub: [{ href: "/podcast", label: "Tutti gli episodi" }, { href: "/podcast/ep-1-incidente-aereo-di-miami-una-lezione-per-noi-piccoli-piloti", label: "Ep. 1 – Miami" }, { href: "/podcast/ep-2-come-costruirsi-uno-stratux-economico", label: "Ep. 2 – Stratux" }] },
   { href: "#campo", label: "Il Mio Campo Volo", sub: [{ href: "/campo-volo", label: "Radar, meteo e info pista" }] },
   { href: "#contatti", label: "Contatti" },
 ];
 
 export default function NavMenu() {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  // Fuori dalla home le ancore vanno prefissate con "/" per tornare alla sezione giusta.
+  const to = (href: string) => (href.startsWith("#") && pathname !== "/" ? `/${href}` : href);
   const close = () => setOpen(false);
 
   useEffect(() => {
@@ -36,7 +40,7 @@ export default function NavMenu() {
         {items.map((it) =>
           it.sub ? (
             <div className="dd" key={it.href}>
-              <a href={it.href} aria-haspopup="true" onClick={close}>{it.label}</a>
+              <a href={to(it.href)} aria-haspopup="true" onClick={close}>{it.label}</a>
               <div className="dd-menu">
                 {it.sub.map((s) => (
                   <Link key={s.href} href={s.href} onClick={close}>{s.label}</Link>
@@ -44,7 +48,7 @@ export default function NavMenu() {
               </div>
             </div>
           ) : (
-            <a key={it.href} href={it.href} onClick={close}>{it.label}</a>
+            <a key={it.href} href={to(it.href)} onClick={close}>{it.label}</a>
           )
         )}
       </nav>

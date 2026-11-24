@@ -233,3 +233,13 @@ section[id], main#top { scroll-margin-top:16px; }
 .ep-list p { margin:0 0 6px; color:var(--muted); font-size:.95rem; }
 .ep-list .more { color:var(--accent); font-weight:600; font-size:.9rem; }
 @media (max-width:560px) { .ep-list a { flex-direction:column; align-items:stretch; } .ep-list img { width:100%; } }
+
+/* Navigazione tra episodi */
+.ep-nav { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:32px 0 8px; }
+.ep-nav a { display:flex; flex-direction:column; gap:6px; background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:14px 16px; transition:.15s; }
+.ep-nav a:hover { transform:translateY(-2px); border-color:var(--accent); }
+.ep-nav .eyebrow { margin:0; }
+.ep-nav strong { font-size:1rem; line-height:1.3; }
+.ep-nav-next { text-align:right; }
+.ep-nav .ep-nav-all { grid-column:1 / -1; text-align:center; flex-direction:row; justify-content:center; color:var(--accent); font-weight:600; }
+@media (max-width:560px) { .ep-nav { grid-template-columns:1fr; } .ep-nav-next { text-align:left; } }

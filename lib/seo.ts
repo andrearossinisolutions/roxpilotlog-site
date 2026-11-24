@@ -11,6 +11,11 @@ export const seo = {
     description:
       "Tutto quello che ti serve per organizzare una visita: informazioni sulla pista, meteo del weekend e traffico aereo in tempo reale.",
   },
+  podcast: {
+    title: "Chiacchiere Sottovento, il podcast di aviazione leggera",
+    description:
+      "Parliamo di attualità aeronautica direttamente dal campo volo e cerchiamo di capire cosa possiamo portarci a casa noi piloti di piccoli aerei e ultraleggeri.",
+  },
   ep1: {
     title: "Incidente aereo di MIAMI: Una lezione per NOI piccoli piloti?",
     description:
@@ -44,7 +49,8 @@ export function pageSocial(path: string, title: string, description: string, ima
 // Data di ultima modifica del contenuto di ogni pagina (per la sitemap), da aggiornare a mano.
 export const updated = {
   home: "2026-11-24",
-  campoVolo: "2026-10-05",
+  campoVolo: "2026-11-24",
+  podcast: "2026-11-24",
   ep1: "2026-10-22",
   ep2: "2026-11-24",
 } as const;
