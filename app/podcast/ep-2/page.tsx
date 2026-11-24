@@ -11,7 +11,7 @@ export const revalidate = 3600;
 export const metadata: Metadata = {
   title: "Chiacchiere Sottovento Ep. 2 – Stratux | RoxPilotLog",
   alternates: { canonical: "/podcast/ep-2" },
-  description: "Come costruirsi uno Stratux economico (circa 100 euro) e integrarlo con SafeSky e SkyDemon - Chiacchiere Sottovento Ep. 2",
+  description: "Come costruirsi uno Stratux con meno di 100 euro, e integrarlo con SafeSky e SkyDemon - Chiacchiere Sottovento Ep. 2",
 };
 
 const sections: ProgressSection[] = [
@@ -57,7 +57,7 @@ export default async function Episode2() {
       <main id="top" className="article">
         <section className="ep-hero">
           <p className="eyebrow">Chiacchiere Sottovento · Episodio 2</p>
-          <h1>Come costruirsi uno Stratux economico</h1>
+          <h1>Come costruirsi uno Stratux con meno di 100 euro!</h1>
           <p className="lead">
             Ciao a tutti, mi chiamo Andrea, sono un pilota VDS, e volo un Savannah basato ad est di Milano. Uno degli incidenti più temuti in aviazione è la <b>collisione in volo</b>, e tra i sistemi che ci possono aiutare ce n'è uno molto sottovalutato nel mondo dell'aeronautica non certificata: oggi vi mostro come costruirvelo in casa, <b>spendendo davvero pochissimo</b>!
           </p>
@@ -84,14 +84,14 @@ export default async function Episode2() {
             L'idea di <b>Chiacchiere Sottovento</b> è quella di <b>parlare di attualità aeronautica direttamente dal campo volo</b> mentre ci teniamo allenati con l'aereo, così da non sembrare un professorino dietro a una scrivania, anche perché, soprattutto in aviazione, sono solamente un pivello! Il mio obiettivo è cercare di <b>capire insieme cosa possiamo portarci a casa da quello che succede nel mondo del volo</b>, e che possa essere utile anche a noi piloti di piccoli aerei leggeri, o come nel mio caso addirittura ultraleggeri.
           </p>
           <p className="lead">
-            Oggi partiamo da un fatto di cronaca recente, una <b>collisione in volo tra due velivoli</b> in fase di atterraggio, per parlare di uno strumento che può aiutarci a prevenire situazioni simili: lo <b>Stratux</b>. Vedremo cos'è, come costruirlo da soli con circa 100 euro, e come integrarlo con SafeSky e con il vostro EFB per avere un quadro del traffico ancora più completo.
+            Oggi partiamo da un fatto di cronaca recente, una <b>collisione in volo tra due velivoli</b> in fase di atterraggio, per parlare di uno strumento che può aiutarci a prevenire situazioni simili: lo <b>Stratux</b>. Vedremo cos'è, come costruirlo da soli con <b>meno di €100</b>, e come integrarlo con SafeSky e con il vostro EFB per avere un quadro del traffico ancora più completo.
           </p>
         </section>
 
         <section id="iniziamo">
           <h2>Iniziamo</h2>
           <p>
-            Sabato 10 ottobre 2026 un aereo acrobatico e un ultraleggero si sono scontrati in volo durante la fase di atterraggio. Il primo è riuscito comunque a completare l'atterraggio in pista. Il pilota dell'ultraleggero, invece, ha perso il controllo del mezzo e ha azionato il <b>paracadute balistico</b>, che porta a terra non il singolo pilota ma l'intero aereo. Si è salvato, è ancora ricoverato in ospedale fortunatamente fuori pericolo di vita, e alla stampa si è già definito un "miracolato".
+            Sabato 10 ottobre 2026 un aereo acrobatico e un ultraleggero <b>si sono scontrati in volo</b> durante la fase di atterraggio. Il primo è riuscito comunque a completare l'atterraggio in pista. Il pilota dell'ultraleggero, invece, ha perso il controllo del mezzo e ha azionato il <b>paracadute balistico</b>, che porta a terra non il singolo pilota ma l'intero aereo. Si è salvato, e alla stampa si è definito come un "miracolato".
           </p>
           <figure className="ep-figure">
             <Image src="/podcast/ep2-incidente.webp" alt="I resti dell'ultraleggero dopo la collisione in volo" width={774} height={516} />
@@ -182,7 +182,7 @@ export default async function Episode2() {
         <section id="montaggio">
           <h2>Montaggio</h2>
           <ol className="ep-causes">
-            <li><b>Scaricate l'immagine</b> già pronta del sistema da <a className="ep-link" href="https://stratux.com/download/" target="_blank" rel="noopener noreferrer">stratux.com</a>.</li>
+            <li><b>Scaricate l'immagine</b> già pronta del sistema da <a className="ep-link" href="https://stratux.com/download/" target="_blank" rel="noopener noreferrer">stratux.com/download</a>.</li>
             <li><b>Scrivetela sulla micro SD</b> con il Raspberry Pi Imager (specificando l'immagine custom appena scaricata), con <a className="ep-link" href="https://etcher.balena.io/#download-etcher" target="_blank" rel="noopener noreferrer">balenaEtcher</a> o con qualsiasi altro programma per scrivere immagini disco. Pochi minuti e fatto.</li>
             <li><b>Inserite la micro SD</b> nello slot del Raspberry Pi ancora spento, collegate la chiavetta RTL-SDR con l'antenna 1090 già avvitata, e infine l'alimentazione.</li>
             <li><b>Collegatevi alla rete Wi-Fi "stratux"</b> dal tablet, che il sistema crea da solo dopo un minuto o due. Lasciatela com'è, senza nemmeno impostare password. Il dispositivo vi avviserà che non c'è internet: è normale, ignorate l'avviso e restate collegati.</li>
@@ -202,7 +202,7 @@ export default async function Episode2() {
             </div>
             <div>
               <span>2</span>
-              <p><b>Antenna e posizionamento:</b> antenna in verticale e con buona vista del cielo, per esempio sul cruscotto. Fissate bene cavi e dispositivo lontano dai comandi, e possibilmente non al sole diretto, perché l'elettronica soffre il caldo.</p>
+              <p><b>Antenna e posizionamento:</b> antenna in verticale e con buona vista del cielo, per esempio sul cruscotto. Fissate bene cavi e dispositivo lontano dai comandi.</p>
             </div>
           </div>
         </section>
@@ -219,10 +219,10 @@ export default async function Episode2() {
             Non è obbligatorio: c'è chi preferisce tenere le due app separate, magari SafeSky sul telefono e l'EFB su un tablet dedicato. Io preferisco far confluire tutto su SkyDemon e tenere comunque SafeSky in vista in una piccola porzione di schermo.
           </p>
           <ol className="ep-causes">
-            <li>In SafeSky, con Premium attivo, abilitate nelle impostazioni la <b>condivisione del traffico verso SkyDemon</b> (o l'EFB che usate).</li>
+            <li>In SafeSky, con abbonamento attivo, abilitate nelle impostazioni la <b>condivisione del traffico verso SkyDemon</b> (o l'EFB che usate).</li>
             <li>Nella sezione dei <b>rilevatori di traffico</b> di SafeSky aggiungete il vostro Stratux, restando connessi al Wi-Fi "stratux".</li>
-            <li>All'avvio del volo scegliete il <b>GPS del dispositivo</b>, non quello dello Stratux (se, come il mio, non ha un modulo GPS). Se SafeSky non trova la vostra posizione, al 99% avete selezionato per errore il GPS dello Stratux.</li>
-            <li>In SkyDemon, nelle impostazioni di connettività, abilitate <b>GDL-90</b> e avviate il volo usando i dati che invia SafeSky: la mappa si centra sulla vostra posizione e compaiono tutti i traffici, sia quelli captati dallo Stratux sia quelli della rete SafeSky, filtrati secondo i criteri che avete impostato (distanza, differenza di quota).</li>
+            <li>All'avvio del volo scegliete il <b>GPS del dispositivo</b>, non quello dello Stratux (se, come il mio, non ha un modulo GPS). Se SafeSky non trova la vostra posizione, al 99% avete selezionato per errore il GPS dello Stratux, senza collegarne uno allo stesso via USB.</li>
+            <li>In SkyDemon, nelle impostazioni di connettività, abilitate <b>GDL-90</b> e avviate il volo scegliendo la stessa fonte di dati, che invia SafeSky: la mappa si centra sulla vostra posizione e compaiono tutti i traffici, sia quelli captati dallo Stratux sia quelli della rete SafeSky, filtrati secondo i criteri che avete impostato (distanza, differenza di quota).</li>
           </ol>
           <p className="ep-quote">
             Per il traffico via internet di SafeSky serve una connessione. Il dispositivo su cui gira SafeSky deve quindi essere connesso <b>contemporaneamente</b> al Wi-Fi dello Stratux e a internet tramite SIM: un tablet con SIM dati, oppure SafeSky sul telefono. I dispositivi moderni gestiscono la doppia connessione senza configurazioni particolari.
