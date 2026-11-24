@@ -1,6 +1,8 @@
 import { site } from "@/lib/config";
 import { getChannelVideos, getPlaylistVideos } from "@/lib/youtube";
 import Image from "next/image";
+import JsonLd from "@/components/JsonLd";
+import { seo } from "@/lib/seo";
 import Link from "next/link";
 import VideoGrid from "@/components/VideoGrid";
 import LatestCarousel from "@/components/LatestCarousel";
@@ -19,6 +21,20 @@ export default async function Home() {
 
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@graph": [
+            { "@type": "WebSite", name: "RoxPilotLog", url: site.url, inLanguage: "it", description: seo.home.description },
+            {
+              "@type": "Person",
+              name: "Andrea Rossini",
+              url: site.url,
+              sameAs: [site.youtube, site.instagram, site.tiktok, site.spotifyUrl],
+            },
+          ],
+        }}
+      />
       <header className="nav">
         <div className="nav-inner">
           <SiteBrand />
@@ -125,7 +141,7 @@ export default async function Home() {
               <li key={e.n}>
                 <Link href={e.href}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={e.cover} alt="" loading="lazy" />
+                  <img src={e.cover} alt={`Copertina dell'episodio ${e.n}: ${e.title}`} loading="lazy" />
                   <div>
                     <span className="eyebrow">Episodio {e.n}</span>
                     <h4>{e.title}</h4>

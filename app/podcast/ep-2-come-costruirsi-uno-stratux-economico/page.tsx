@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { site } from "@/lib/config";
-import { seo } from "@/lib/seo";
+import { seo, pageSocial, updated } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
 import { getPlaylistVideos } from "@/lib/youtube";
 import SiteBrand from "@/components/SiteBrand";
 import SideProgress, { type ProgressSection } from "@/components/SideProgress";
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
   title: seo.ep2.title,
   alternates: { canonical: "/podcast/ep-2-come-costruirsi-uno-stratux-economico" },
   description: seo.ep2.description,
+  ...pageSocial("/podcast/ep-2-come-costruirsi-uno-stratux-economico", seo.ep2.title, seo.ep2.description, "/podcast/ep2-cover.webp", "Copertina di Chiacchiere Sottovento, episodio 2"),
 };
 
 const sections: ProgressSection[] = [
@@ -42,6 +44,21 @@ export default async function Episode2() {
 
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "PodcastEpisode",
+          name: seo.ep2.title,
+          description: seo.ep2.description,
+          url: `${site.url}/podcast/ep-2-come-costruirsi-uno-stratux-economico`,
+          image: `${site.url}/podcast/ep2-cover.webp`,
+          inLanguage: "it",
+          episodeNumber: 2,
+          dateModified: updated.ep2,
+          author: { "@type": "Person", name: "Andrea Rossini" },
+          partOfSeries: { "@type": "PodcastSeries", name: "Chiacchiere Sottovento", url: site.spotifyUrl },
+        }}
+      />
       <header className="nav">
         <div className="nav-inner">
           <SiteBrand />

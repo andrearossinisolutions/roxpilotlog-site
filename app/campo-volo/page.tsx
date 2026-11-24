@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/lib/config";
-import { seo } from "@/lib/seo";
+import { seo, pageSocial, updated } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
 import SiteBrand from "@/components/SiteBrand";
 import OfficialSheet, { SheetLink } from "@/components/OfficialSheet";
 import SideProgress, { type ProgressSection } from "@/components/SideProgress";
@@ -11,6 +12,7 @@ export const metadata: Metadata = {
   title: seo.campoVolo.title,
   alternates: { canonical: "/campo-volo" },
   description: seo.campoVolo.description,
+  ...pageSocial("/campo-volo", seo.campoVolo.title, seo.campoVolo.description, "/dovera-map.webp", "Cartina aeronautica con la posizione del campo volo JFK Dovera Airfield"),
 };
 
 const sections: ProgressSection[] = [
@@ -24,6 +26,17 @@ const sections: ProgressSection[] = [
 export default function CampoVolo() {
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Place",
+          name: "Campo volo JFK Dovera Airfield",
+          description: seo.campoVolo.description,
+          url: `${site.url}/campo-volo`,
+          address: { "@type": "PostalAddress", addressLocality: "Dovera", addressRegion: "Lombardia", addressCountry: "IT" },
+          dateModified: updated.campoVolo,
+        }}
+      />
       <header className="nav">
         <div className="nav-inner">
           <SiteBrand />

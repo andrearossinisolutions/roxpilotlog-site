@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/lib/config";
-import { seo } from "@/lib/seo";
+import { seo, pageSocial, updated } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
 import { getPlaylistVideos } from "@/lib/youtube";
 import SiteBrand from "@/components/SiteBrand";
 import SideProgress, { type ProgressSection } from "@/components/SideProgress";
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
   title: seo.ep1.title,
   alternates: { canonical: "/podcast/ep-1-incidente-aereo-di-miami-una-lezione-per-noi-piccoli-piloti" },
   description: seo.ep1.description,
+  ...pageSocial("/podcast/ep-1-incidente-aereo-di-miami-una-lezione-per-noi-piccoli-piloti", seo.ep1.title, seo.ep1.description, "/podcast/ep1-cover.webp", "Copertina di Chiacchiere Sottovento, episodio 1"),
 };
 
 const sections: ProgressSection[] = [
@@ -32,6 +34,21 @@ export default async function Episode1() {
 
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "PodcastEpisode",
+          name: seo.ep1.title,
+          description: seo.ep1.description,
+          url: `${site.url}/podcast/ep-1-incidente-aereo-di-miami-una-lezione-per-noi-piccoli-piloti`,
+          image: `${site.url}/podcast/ep1-cover.webp`,
+          inLanguage: "it",
+          episodeNumber: 1,
+          dateModified: updated.ep1,
+          author: { "@type": "Person", name: "Andrea Rossini" },
+          partOfSeries: { "@type": "PodcastSeries", name: "Chiacchiere Sottovento", url: site.spotifyUrl },
+        }}
+      />
       <header className="nav">
         <div className="nav-inner">
           <SiteBrand />

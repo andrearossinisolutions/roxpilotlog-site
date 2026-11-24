@@ -22,3 +22,29 @@ export const seo = {
       "Cos'è lo Stratux, come costruirlo da soli con meno di 100 euro e come integrarlo con SafeSky e con il vostro EFB per avere il quadro del traffico.",
   },
 } as const;
+
+const ogImage = (url: string, alt: string) => [{ url, width: 1200, height: 630, alt }];
+
+// Metadati Open Graph e Twitter di una pagina (Next non unisce `openGraph` con quello del layout).
+export function pageSocial(path: string, title: string, description: string, image = "/og-default.png", alt = "RoxPilotLog") {
+  return {
+    openGraph: {
+      type: "website" as const,
+      siteName: "RoxPilotLog",
+      locale: "it_IT",
+      url: path,
+      title,
+      description,
+      images: ogImage(image, alt),
+    },
+    twitter: { card: "summary_large_image" as const, title, description, images: [image] },
+  };
+}
+
+// Data di ultima modifica del contenuto di ogni pagina (per la sitemap), da aggiornare a mano.
+export const updated = {
+  home: "2026-11-24",
+  campoVolo: "2026-10-05",
+  ep1: "2026-10-22",
+  ep2: "2026-11-24",
+} as const;

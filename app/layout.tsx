@@ -6,7 +6,8 @@ import { seo } from "@/lib/seo";
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   alternates: { canonical: "/" },
-  openGraph: { type: "website", siteName: "RoxPilotLog", locale: "it_IT", images: ["/logo.png"] },
+  openGraph: { type: "website", siteName: "RoxPilotLog", locale: "it_IT", images: [{ url: "/og-default.png", width: 1200, height: 630, alt: "RoxPilotLog" }] },
+  twitter: { card: "summary_large_image", images: ["/og-default.png"] },
   title: { default: seo.home.title, template: "%s | RoxPilotLog" },
   description: seo.home.description,
 };
