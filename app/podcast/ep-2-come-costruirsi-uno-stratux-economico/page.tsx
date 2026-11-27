@@ -164,7 +164,7 @@ export default async function Episode2() {
 
           <h3>Alimentazione e case</h3>
           <p>
-            Per il 3B serve un cavo <b>micro-USB → USB-A</b> (il 4B usa USB-C). Collegatelo a una porta che eroghi <b>almeno 2 ampere</b>, con particolare attenzione ai power bank: con meno, lo Stratux può riavviarsi di continuo. Per il case, in rete ce ne sono parecchi già pronti o da stampare in 3D; in alternativa va bene qualsiasi contenitore con un buco per il cavo e, meglio, per l'antenna. Io per iniziare ho usato il case del Raspberry che avevo già, con la chiavetta attaccata con dello scotch: non è bello, ma funziona.
+            Per il 3B serve un cavo <b>micro-USB → USB-A</b>, quello dei vecchi caricatori dei telefoni, con la forma un po' a trapezio da un lato e una normalissima USB "grande" dall'altro (il 4B si alimenta invece con un cavo USB-C). Collegatelo a una porta che eroghi <b>almeno 2 ampere</b>, con particolare attenzione ai power bank: con meno, lo Stratux può riavviarsi di continuo. Per il case, in rete ce ne sono parecchi già pronti o da stampare in 3D; in alternativa va bene qualsiasi contenitore con un buco per il cavo e, meglio, per l'antenna. Io per iniziare ho usato il case del Raspberry che avevo già, con la chiavetta attaccata con dello scotch: non è bello, ma funziona.
           </p>
 
           <h3>Dove comprare</h3>
@@ -226,7 +226,7 @@ export default async function Episode2() {
         <section id="safesky">
           <h2>SafeSky</h2>
           <p>
-            Spingiamoci oltre. Se collegate lo Stratux direttamente all'EFB vedrete solo il traffico che capta da solo, cioè essenzialmente aerei con <b>transponder Mode S</b> che trasmettono la propria posizione a 1090 MHz. Chi non ha un transponder, e magari usa <b>SafeSky</b> per trasmettere la propria posizione, non verrà mai visto dallo Stratux, perché quei dati viaggiano via internet.
+            Spingiamoci oltre. Se collegate lo Stratux direttamente all'EFB vedrete solo il traffico che capta da solo, cioè essenzialmente aerei con <b>transponder Mode S</b> che trasmettono la propria posizione a 1090 MHz. Chi non ha un transponder Mode S, o non ha proprio un transponder, e magari usa <b>SafeSky</b> per trasmettere la propria posizione, non verrà mai visto dallo Stratux, perché quei dati viaggiano via internet.
           </p>
           <p>
             La mia soluzione: invece di collegare lo Stratux all'EFB, l'ho collegato a SafeSky. Serve la versione <b>SafeSky Premium</b>, un abbonamento annuale dal costo ridicolo, poche decine di euro l'anno. SafeSky aggrega il traffico ADS-B dello Stratux e quello via internet degli altri piloti, e da lì ho fatto un secondo collegamento verso SkyDemon, il mio EFB.
@@ -237,9 +237,15 @@ export default async function Episode2() {
           <ol className="ep-causes">
             <li>In SafeSky, con abbonamento attivo, abilitate nelle impostazioni la <b>condivisione del traffico verso SkyDemon</b> (o l'EFB che usate).</li>
             <li>Nella sezione dei <b>rilevatori di traffico</b> di SafeSky aggiungete il vostro Stratux, restando connessi al Wi-Fi "stratux".</li>
-            <li>All'avvio del volo scegliete il <b>GPS del dispositivo</b>, non quello dello Stratux (se, come il mio, non ha un modulo GPS). Se SafeSky non trova la vostra posizione, al 99% avete selezionato per errore il GPS dello Stratux, senza collegarne uno allo stesso via USB.</li>
+            <li>Prima del volo, attivate l'impostazione <b>"Forza posizione SafeSky"</b> nel menù generale dei dispositivi esterni (vedi il box qui sotto).</li>
             <li>In SkyDemon, nelle impostazioni di connettività, abilitate <b>GDL-90</b> e avviate il volo scegliendo la stessa fonte di dati, che invia SafeSky: la mappa si centra sulla vostra posizione e compaiono tutti i traffici, sia quelli captati dallo Stratux sia quelli della rete SafeSky, filtrati secondo i criteri che avete impostato (distanza, differenza di quota).</li>
           </ol>
+          <p>
+            Un dettaglio importante sulla <b>posizione</b>. Il mio Stratux non ha un modulo GPS: non l'ho acquistato perché ho già quello dell'iPad. Il problema è che, quando collegate un dispositivo esterno, a quanto hanno spiegato gli sviluppatori di SafeSky sui loro forum, SkyDemon si aspetta che anche la posizione arrivi dall'esterno, e non riesce a localizzarci se lo Stratux non ha il suo modulo GPS. Per evitarlo, il team di SafeSky ha predisposto un'impostazione ad hoc nel menù generale dei dispositivi esterni, che si chiama <b>"Forza posizione SafeSky"</b>: quando SafeSky invia i dati a SkyDemon, prende il traffico dallo Stratux ma la <b>posizione dal GPS interno</b> del tablet (o del telefono).
+          </p>
+          <p>
+            In questi giorni SafeSky si è aggiornato: oltre al layout, è cambiata la modalità di volo e l'interfaccia verso i dispositivi esterni, e da utilizzatore e sviluppatore software di professione posso dire che ora è <b>molto meglio</b>. Prima, cliccando su Vola, bisognava scegliere tra "Location services" e "Stratux", ma selezionando Stratux SkyDemon non riceveva la posizione, quindi sceglievo Location services, di fatto interrompendo la comunicazione con lo Stratux. Ora è tutto integrato: c'è un solo tasto <b>Vola</b>, che recupera in automatico i dati dai dispositivi esterni, e con "Forza posizione SafeSky" si risolve anche il problema della posizione su SkyDemon.
+          </p>
           <p className="ep-quote">
             Per il traffico via internet di SafeSky serve una connessione. Il dispositivo su cui gira SafeSky deve quindi essere connesso <b>contemporaneamente</b> al Wi-Fi dello Stratux e a internet tramite SIM: un tablet con SIM dati, oppure SafeSky sul telefono. I dispositivi moderni gestiscono la doppia connessione senza configurazioni particolari.
           </p>

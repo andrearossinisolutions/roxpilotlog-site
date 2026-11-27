@@ -52,5 +52,5 @@ export const updated = {
   campoVolo: "2026-11-24",
   podcast: "2026-11-24",
   ep1: "2026-10-22",
-  ep2: "2026-11-24",
+  ep2: "2026-11-25",
 } as const;
